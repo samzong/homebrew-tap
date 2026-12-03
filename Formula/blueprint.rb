@@ -1,9 +1,9 @@
 class Blueprint < Formula
   desc "Agent-native web scaffolding"
   homepage "https://github.com/samzong/blueprint"
-  version "0.2.0"
+  version "0.3.0"
   url "https://github.com/samzong/blueprint/releases/download/v#{version}/samzong-blueprint-#{version}.tgz"
-  sha256 "ff5ec5dbe5a503a6cb8e99f2aeca954f0d53f7d8d7550156faf2088e4b4ce5e1"
+  sha256 "28eadcf8b1af8297b219d8189cdd20bf3d1fdaccdc98ccfe419430ec3f0ef7e3"
   license "MIT"
 
   depends_on "cloudflare-wrangler"
