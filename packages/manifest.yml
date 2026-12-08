@@ -154,11 +154,20 @@ packages:
     source_repo: samzong/blueprint
     path: Formula/blueprint.rb
     version_prefix: v
-    auto_bump_on_scan: true
+    auto_bump_on_scan: false
     assets:
-      universal:
-        filename: samzong-blueprint-{version}.tgz
-        url_match: samzong-blueprint-
+      darwin_arm64:
+        filename: blueprint-v{version}-darwin-arm64.tar.gz
+        url_match: darwin-arm64.tar.gz
+      darwin_amd64:
+        filename: blueprint-v{version}-darwin-amd64.tar.gz
+        url_match: darwin-amd64.tar.gz
+      linux_arm64:
+        filename: blueprint-v{version}-linux-arm64.tar.gz
+        url_match: linux-arm64.tar.gz
+      linux_amd64:
+        filename: blueprint-v{version}-linux-amd64.tar.gz
+        url_match: linux-amd64.tar.gz
 
   confer:
     type: formula
