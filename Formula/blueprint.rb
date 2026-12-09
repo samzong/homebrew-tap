@@ -1,26 +1,26 @@
 class Blueprint < Formula
   desc "Agent-native web scaffolding"
   homepage "https://github.com/samzong/blueprint"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/samzong/blueprint/releases/download/v#{version}/blueprint-v#{version}-darwin-arm64.tar.gz"
-      sha256 "26d2f53cad021aa979c41701dd07992ec4dd06ef5047cae60d78b2205c242bab"
+      sha256 "e027374d28d5767da4a5f7d04a4e371881de71d3fed9626b6d14954eaab4ac38"
     else
       url "https://github.com/samzong/blueprint/releases/download/v#{version}/blueprint-v#{version}-darwin-amd64.tar.gz"
-      sha256 "1855f900969ea3e7626945417aec922e3e765b3b845bada1d12eb67b9b4f1bbb"
+      sha256 "d84488b9e7035d867df32078af29d598dfde97cde9cdac2b3c7c406eb868e49d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/samzong/blueprint/releases/download/v#{version}/blueprint-v#{version}-linux-arm64.tar.gz"
-      sha256 "89826bbe4aaded968efa82b3aa82cc9baea6e9f43c1ad6aea149a2c74ead5bd4"
+      sha256 "95ba590a06746086eec39497317adf04b7aabc6d1b92c3d846b6dec12f8c8fd6"
     else
       url "https://github.com/samzong/blueprint/releases/download/v#{version}/blueprint-v#{version}-linux-amd64.tar.gz"
-      sha256 "494f2728e196c3aa138ead1bfd7f16b3ac52cc713f5e67d34ad84c4259b10889"
+      sha256 "4cb1ae9f0e9eb74bf32fb42d83f26670e7d1b095d8d1786fc33ddab2bf655eee"
     end
   end
 
