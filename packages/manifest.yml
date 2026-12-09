@@ -154,7 +154,7 @@ packages:
     source_repo: samzong/blueprint
     path: Formula/blueprint.rb
     version_prefix: v
-    auto_bump_on_scan: false
+    auto_bump_on_scan: true
     assets:
       darwin_arm64:
         filename: blueprint-v{version}-darwin-arm64.tar.gz
