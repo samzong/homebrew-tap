@@ -1,10 +1,10 @@
 cask "mac-music-player" do
-  version "0.6.1"
+  version "0.6.2"
 
   on_arm do
-    sha256 "3b77a0e70827a3397bcec74ceefdece2b5ab972e422a90651e61a7222472fa41"
+    sha256 "d09d00cc3ad5f21d3f6b5bd4c3a3bfa9d893a844aa72dbbc06b850baeae019c0"
 
-    url "https://github.com/samzong/MacMusicPlayer/releases/download/v0.6.1/MacMusicPlayer-0.6.1-arm64.dmg"
+    url "https://github.com/samzong/MacMusicPlayer/releases/download/v0.6.2/MacMusicPlayer-0.6.2-arm64.dmg"
   end
 
   name "MacMusicPlayer"
