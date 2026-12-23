@@ -249,7 +249,7 @@ packages:
 
   recall:
     type: formula
-    source_repo: samzong/Recall
+    source_repo: recall-org/Recall
     path: Formula/recall.rb
     version_prefix: v
     auto_bump_on_scan: true

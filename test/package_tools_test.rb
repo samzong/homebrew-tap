@@ -17,7 +17,7 @@ class PackageToolsTest < Minitest::Test
       { "tag_name" => "recall-r2-v0.1.2", "draft" => false, "prerelease" => false },
       { "tag_name" => "v0.7.0", "draft" => false, "prerelease" => false }
     ])
-    assert_equal "v0.7.0", recall_client.latest_release("samzong/Recall")&.fetch("tag_name")
+    assert_equal "v0.7.0", recall_client.latest_release("recall-org/Recall")&.fetch("tag_name")
 
     rx_client = stub_client([
       { "tag_name" => "rx-agent-v0.2.0", "draft" => false, "prerelease" => false },
@@ -33,8 +33,8 @@ class PackageToolsTest < Minitest::Test
     ]
     client = stub_client(releases)
 
-    assert_equal "v0.7.0", client.latest_release("samzong/Recall", allow_prerelease: false)&.fetch("tag_name")
-    assert_equal "v0.8.0-rc.1", client.latest_release("samzong/Recall", allow_prerelease: true)&.fetch("tag_name")
+    assert_equal "v0.7.0", client.latest_release("recall-org/Recall", allow_prerelease: false)&.fetch("tag_name")
+    assert_equal "v0.8.0-rc.1", client.latest_release("recall-org/Recall", allow_prerelease: true)&.fetch("tag_name")
   end
 
   def test_normalize_version_respects_custom_prefix
