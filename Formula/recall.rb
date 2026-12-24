@@ -1,22 +1,22 @@
 class Recall < Formula
   desc "Local-first TUI for searching AI coding session history"
   homepage "https://github.com/recall-org/Recall"
-  version "1.2.0"
+  version "1.3.0"
   revision 1
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/recall-org/Recall/releases/download/v#{version}/recall-macos-aarch64.tar.gz"
-      sha256 "d1d7f46a0c69104d1fa20fa2fadb31c15c4ad438e63aa25b505308d46a2a3201"
+      sha256 "44e85c1983de1897113203b56c454ffc9aedced35898da26c2d1e82d780249ee"
     else
       url "https://github.com/recall-org/Recall/releases/download/v#{version}/recall-macos-x86_64.tar.gz"
-      sha256 "1735dc0f51e2becb3d289e76149e8170657aa57510e0045e3151cae017b09274"
+      sha256 "664a3eaa27566e40947650468f15a4aedcb17dda41298ad5bffa21e8cde55673"
     end
   end
 
   on_linux do
     url "https://github.com/recall-org/Recall/releases/download/v#{version}/recall-linux-x86_64.tar.gz"
-    sha256 "f4c190da1eaf86795de2c47094f6533183d03c730ccbb7078803c7632dddf011"
+    sha256 "862fc7d93e830d0c7fd6487b321938d83bd76574b823397de864db6e97be6d0d"
   end
 
   def install
