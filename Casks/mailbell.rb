@@ -21,7 +21,7 @@ cask "mailbell" do
   app "Mailbell.app"
 
   postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Mailbell.app"]
+    system_command "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "#{appdir}/Mailbell.app"]
   end
 
   zap trash: [
