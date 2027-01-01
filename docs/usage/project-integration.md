@@ -13,7 +13,9 @@ This tap uses manifest-driven package updates.
 
 No source project changes are required for the default path.
 
-Every 30 minutes, `Scan Outdated Packages` reads `packages/manifest.yml`, compares each tap version to the latest non-draft GitHub release, and opens/updates a package PR when a package is stale and `auto_bump_on_scan` is enabled.
+GitHub schedules `Scan Outdated Packages` twice an hour. Runs can start hours late. Use a release notification for time-sensitive updates.
+
+The scan compares each package in `packages/manifest.yml` with its latest eligible release. It reports missing assets even when the versions match. If the versions differ and all assets exist, the scan opens or updates a PR for packages with `auto_bump_on_scan` enabled.
 
 ## Optional fast path: release notification
 
@@ -83,6 +85,9 @@ update_url: true
 
 The suffix matches both the old URL and later versioned URLs. `update_url: true` replaces an existing URL even when it contains `#{version}`. Verify the migration with `ruby scripts/update-package.rb --package gmc --version 1.0.0 --dry-run` after the stable release assets exist.
 The updater writes its summary during a dry run. Use `--summary-file PATH` to choose the summary path.
+
+For an older release with a different filename, map its exact version to the filename in `filenames_by_version`. Keep the current template in `filename`.
+For a single-architecture cask, use `block: cask` for the top-level URL and checksum. Declare the architecture with `depends_on arch:`.
 
 ### First package release
 

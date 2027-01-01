@@ -1,11 +1,9 @@
 cask "mote" do
   version "0.1.0"
 
-  on_arm do
-    sha256 "2807ddc8a8a3f3168cf9e4c06ce5ccde46cebd91b47ff0e36c79a1a8501c3a58"
+  sha256 "2807ddc8a8a3f3168cf9e4c06ce5ccde46cebd91b47ff0e36c79a1a8501c3a58"
 
-    url "https://github.com/samzong/mote/releases/download/v#{version}/Mote-arm64.dmg"
-  end
+  url "https://github.com/samzong/mote/releases/download/v0.1.0/Mote-arm64.dmg"
 
   name "Mote"
   desc "Menu bar app for rewriting selected text with OpenAI-compatible models"
@@ -17,12 +15,13 @@ cask "mote" do
   end
 
   auto_updates true
+  depends_on arch: :arm64
   depends_on macos: :sequoia
 
   app "Mote.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/Mote.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Mote.app"]
   end
 
   zap trash: [

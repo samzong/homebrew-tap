@@ -22,13 +22,19 @@ cask "configforge" do
   end
 
   auto_updates true
-  depends_on macos: :big_sur
+  depends_on macos: :ventura
+
+  on_ventura do
+    if MacOS.full_version < "13.5"
+      disable! date: "2026-11-25", because: "requires macOS 13.5 or later"
+    end
+  end
 
   app "ConfigForge.app"
   binary "#{appdir}/ConfigForge.app/Contents/Resources/bin/cf"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/ConfigForge.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/ConfigForge.app"]
   end
 
   zap trash: [
@@ -37,14 +43,20 @@ cask "configforge" do
     "~/.ssh/config.d/configforge*",
     "~/Library/Application Support/ConfigForge",
     "~/Library/Caches/com.samzong.configforge",
+    "~/Library/Caches/com.seimo.ConfigForge",
     "~/Library/Containers/com.samzong.configforge",
     "~/Library/Group Containers/group.com.samzong.configforge",
     "~/Library/HTTPStorages/com.samzong.configforge",
+    "~/Library/HTTPStorages/com.seimo.ConfigForge",
     "~/Library/LaunchAgents/com.samzong.configforge.plist",
     "~/Library/Logs/ConfigForge",
     "~/Library/Preferences/ByHost/com.samzong.configforge.*.plist",
+    "~/Library/Preferences/ByHost/com.seimo.ConfigForge.*.plist",
     "~/Library/Preferences/com.samzong.configforge.plist",
+    "~/Library/Preferences/com.seimo.ConfigForge.plist",
     "~/Library/Saved Application State/com.samzong.configforge.savedState",
+    "~/Library/Saved Application State/com.seimo.ConfigForge.savedState",
     "~/Library/WebKit/com.samzong.configforge",
+    "~/Library/WebKit/com.seimo.ConfigForge",
   ]
 end

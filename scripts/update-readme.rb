@@ -2,7 +2,6 @@
 # frozen_string_literal: true
 
 require "optparse"
-require "open3"
 require "pathname"
 require_relative "lib/homebrew_tap/package_tools"
 
@@ -14,7 +13,7 @@ OptionParser.new do |parser|
 end.parse!
 
 class ReadmeUpdater
-  TABLE_HEADER = /\| Application Name\s+\| Type\s+\| Description\s+\| Latest Version\s+\|/.freeze
+  TABLE_HEADER = /\| Application Name\s+\| Package\s+\| Type\s+\| Description\s+\| Latest Version\s+\|/.freeze
 
   def initialize(root:, dry_run:)
     @root = Pathname.new(root)
@@ -70,7 +69,7 @@ class ReadmeUpdater
     casks = @root.join("Casks").glob("*.rb").map { |path| parse_cask(path) }.compact
     formulae = @root.join("Formula").glob("*.rb").map { |path| parse_formula(path) }.compact
 
-    (casks + formulae).sort_by { |app| [-app.fetch(:last_modified), app.fetch(:name).downcase] }
+    (casks + formulae).sort_by { |app| app.fetch(:name).downcase }
   end
 
   def parse_cask(path)
@@ -81,8 +80,7 @@ class ReadmeUpdater
       name: match(content, /name\s+["']([^"']+)["']/) || format_app_name(file_name),
       desc: match(content, /desc\s+["']([^"']+)["']/) || "No description available",
       version: match(content, /version\s+["']([^"']+)["']/) || "Unknown",
-      type: "GUI App",
-      last_modified: git_modified_time(path)
+      type: "GUI App"
     }
   rescue StandardError => e
     warn "Error parsing cask file #{path}: #{e.message}"
@@ -98,8 +96,7 @@ class ReadmeUpdater
       name: class_name ? class_name.downcase : file_name,
       desc: match(content, /desc\s+["']([^"']+)["']/) || "No description available",
       version: HomebrewTap.current_version(path),
-      type: "CLI Tool",
-      last_modified: git_modified_time(path)
+      type: "CLI Tool"
     }
   rescue StandardError => e
     warn "Error parsing formula file #{path}: #{e.message}"
@@ -125,13 +122,13 @@ class ReadmeUpdater
 
   def table_rows(apps)
     apps.map do |app|
-      "| #{app.fetch(:name)} | #{app.fetch(:type)} | #{app.fetch(:desc)} | #{display_version(app.fetch(:version))} |"
+      "| #{app.fetch(:name)} | `#{app.fetch(:file_name)}` | #{app.fetch(:type)} | #{app.fetch(:desc)} | #{display_version(app.fetch(:version))} |"
     end.join("\n")
   end
 
   def extract_version_from_readme(content, app_name)
     escaped = Regexp.escape(app_name)
-    match(content, /\|\s*#{escaped}\s*\|[^|]*\|[^|]*\|\s*([^|\s]+)\s*\|/i)
+    match(content, /\|\s*#{escaped}\s*\|[^|]*\|[^|]*\|[^|]*\|\s*([^|\s]+)\s*\|/i)
   end
 
   def display_version(version)
@@ -140,14 +137,6 @@ class ReadmeUpdater
 
   def format_app_name(file_name)
     file_name.split("-").map(&:capitalize).join(" ")
-  end
-
-  def git_modified_time(path)
-    relative = path.relative_path_from(@root).to_s
-    stdout, status = Open3.capture2("git", "log", "-1", "--format=%ct", "--", relative, chdir: @root.to_s)
-    return stdout.to_i if status.success? && !stdout.strip.empty?
-
-    path.mtime.to_i
   end
 
   def match(content, regex)

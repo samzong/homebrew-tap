@@ -8,6 +8,7 @@ on:
       - 'Formula/**'
       - 'packages/manifest.yml'
       - 'scripts/**'
+      - '.github/workflows/pr-review.yml'
   workflow_dispatch:
     inputs:
       pull_request_number:
@@ -109,43 +110,24 @@ jobs:
 
   brew-smoke-test:
     needs: [resolve-pr, validate-package-pr]
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: Homebrew/actions/setup-homebrew@9f1ac993836e1b79f3870fb1073857d669a65d74
         with:
-          fetch-depth: 0
-
-      - name: Get changed package files
-        id: changed
+          stable: true
+      - name: Test package installation, upgrades, and removal
+        env:
+          BASE_SHA: ${{ needs.resolve-pr.outputs.base_sha }}
+          HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          base=$(git merge-base "${{ needs.resolve-pr.outputs.base_sha }}" "${{ needs.resolve-pr.outputs.head_sha }}")
-          files=$(git diff --name-only --diff-filter=ACMR "$base" "${{ needs.resolve-pr.outputs.head_sha }}" -- 'Formula/**' 'Casks/**' | tr '\n' ' ')
-          echo "files=$files" >> "$GITHUB_OUTPUT"
-
-      - name: Setup tap checkout
-        if: steps.changed.outputs.files != ''
-        run: |
-          brew update
-          brew tap samzong/tap "https://github.com/${{ needs.resolve-pr.outputs.head_repo }}.git"
-          brew trust samzong/tap
           cd "$(brew --repository samzong/tap)"
-          git checkout "${{ needs.resolve-pr.outputs.head_sha }}"
-
-      - name: Smoke test package installation
-        if: steps.changed.outputs.files != ''
-        run: |
-          for file in ${{ steps.changed.outputs.files }}; do
-            if [[ $file == Casks/* ]]; then
-              token=$(basename "$file" .rb)
-              echo "Testing cask: $token"
-              brew install --cask --force "samzong/tap/$token"
-            elif [[ $file == Formula/* ]]; then
-              token=$(basename "$file" .rb)
-              echo "Testing formula: $token"
-              brew install "samzong/tap/$token"
-              brew test "samzong/tap/$token"
-            fi
-          done
+          git checkout --detach "$HEAD_SHA"
+          bash scripts/test-packages.sh
 
   auto-merge:
     name: Auto-merge package update

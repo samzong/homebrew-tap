@@ -1,11 +1,9 @@
 cask "saveeye" do
   version "1.1.0"
 
-  on_arm do
-    sha256 "82029ab8388b04100dcfd3c20b27e6ad6c08aa8b20f0121e9ec2e99dac1f1f7a"
+  sha256 "82029ab8388b04100dcfd3c20b27e6ad6c08aa8b20f0121e9ec2e99dac1f1f7a"
 
-    url "https://github.com/samzong/SaveEye/releases/download/v#{version}/SaveEye-#{version}-arm64.dmg"
-  end
+  url "https://github.com/samzong/SaveEye/releases/download/v#{version}/SaveEye-#{version}-arm64.dmg"
 
   name "SaveEye"
   desc "Minimalist eye care reminder app"
@@ -17,12 +15,13 @@ cask "saveeye" do
   end
 
   auto_updates true
-  depends_on macos: :big_sur
+  depends_on arch: :arm64
+  depends_on macos: :sequoia
 
   app "SaveEye.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/SaveEye.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/SaveEye.app"]
   end
 
   zap trash: [

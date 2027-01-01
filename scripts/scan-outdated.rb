@@ -52,21 +52,14 @@ begin
     end
 
     latest_version = HomebrewTap.normalize_version(latest.fetch("tag_name"), prefix: version_prefix)
-    status =
-      if latest_version == current
-        "current"
-      else
-        missing_assets = HomebrewTap.missing_release_assets(
-          release: latest,
-          package: package,
-          version: latest_version
-        )
-        if missing_assets.empty?
-          "outdated"
-        else
-          "outdated (pending assets: #{missing_assets.join(", ")})"
-        end
-      end
+    missing_assets = HomebrewTap.missing_release_assets(release: latest, package: package, version: latest_version)
+    status = if missing_assets.any?
+               "pending assets: #{missing_assets.join(", ")}"
+             elsif latest_version == current
+               "current"
+             else
+               "outdated"
+             end
     rows << [name, current, latest.fetch("tag_name"), status, auto ? "yes" : "no"]
 
     next unless status == "outdated"

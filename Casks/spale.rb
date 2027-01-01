@@ -1,11 +1,9 @@
 cask "spale" do
   version "0.1.3"
 
-  on_arm do
-    sha256 "fd6a1ea8dd38630a976de3934c34c1b47afaeca86751a65cd91a14f99002617e"
+  sha256 "fd6a1ea8dd38630a976de3934c34c1b47afaeca86751a65cd91a14f99002617e"
 
-    url "https://github.com/samzong/spale/releases/download/v#{version}/spale-v#{version}-macos-arm64.zip"
-  end
+  url "https://github.com/samzong/spale/releases/download/v#{version}/spale-v#{version}-macos-arm64.zip"
 
   name "spale"
   desc "Native reader for live Git changes and plain-text editor"

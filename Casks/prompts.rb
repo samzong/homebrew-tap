@@ -25,8 +25,8 @@ cask "prompts" do
 
   app "Prompts.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/Prompts.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Prompts.app"]
   end
 
   zap trash: [

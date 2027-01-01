@@ -1,11 +1,9 @@
 cask "hf-model-downloader" do
   version "0.6.5"
 
-  on_arm do
-    sha256 "7d6a099eedf56d0f175bd0a90e41829416f034eb78639cc972ffa264dc3e825c"
+  sha256 "7d6a099eedf56d0f175bd0a90e41829416f034eb78639cc972ffa264dc3e825c"
 
-    url "https://github.com/samzong/hf-model-downloader/releases/download/v#{version}/hf-model-downloader-arm64.dmg"
-  end
+  url "https://github.com/samzong/hf-model-downloader/releases/download/v#{version}/hf-model-downloader-arm64.dmg"
 
   name "HF Model Downloader"
   desc "GUI tool for downloading Hugging Face models"
@@ -17,12 +15,13 @@ cask "hf-model-downloader" do
   end
 
   auto_updates true
+  depends_on arch: :arm64
   depends_on macos: :big_sur
 
   app "HF Model Downloader.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/HF Model Downloader.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/HF Model Downloader.app"]
   end
 
   zap trash: [

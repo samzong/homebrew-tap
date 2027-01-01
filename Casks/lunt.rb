@@ -1,11 +1,9 @@
 cask "lunt" do
   version "0.6.0"
 
-  on_arm do
-    sha256 "7ba358e23ce3e27a66a7507dc002490d4fd96f6d998bc6d4d1bc7a77fc394b6d"
+  sha256 "7ba358e23ce3e27a66a7507dc002490d4fd96f6d998bc6d4d1bc7a77fc394b6d"
 
-    url "https://github.com/samzong/lunt/releases/download/v#{version}/Lunt-#{version}-arm64.dmg"
-  end
+  url "https://github.com/samzong/lunt/releases/download/v#{version}/Lunt-#{version}-arm64.dmg"
 
   name "Lunt"
   desc "Quiet menubar hub for GitHub work"
@@ -22,8 +20,8 @@ cask "lunt" do
 
   app "Lunt.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/Lunt.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Lunt.app"]
   end
 
   zap trash: [
