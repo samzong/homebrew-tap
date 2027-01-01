@@ -45,3 +45,10 @@ jobs:
       - name: No changes detected
         if: steps.verify-changed-files.outputs.changed == 'false'
         run: echo "No changes detected in README.md"
+
+  publish-docs:
+    needs: update-readme
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/idoc.yml

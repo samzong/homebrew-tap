@@ -1,11 +1,9 @@
 cask "mailbell" do
   version "0.0.4"
 
-  on_arm do
-    sha256 "620916dc21c7d10bc9db9e81301bfa709f0653a2fd6229d4ef5901ed4fdac736"
+  sha256 "620916dc21c7d10bc9db9e81301bfa709f0653a2fd6229d4ef5901ed4fdac736"
 
-    url "https://github.com/samzong/mailbell/releases/download/v#{version}/Mailbell-arm64.dmg"
-  end
+  url "https://github.com/samzong/mailbell/releases/download/v#{version}/Mailbell-arm64.dmg"
 
   name "Mailbell"
   desc "Menu bar Gmail notifier"
@@ -16,12 +14,13 @@ cask "mailbell" do
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
   depends_on macos: :ventura
 
   app "Mailbell.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "#{appdir}/Mailbell.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "{{appdir}}/Mailbell.app"]
   end
 
   zap trash: [

@@ -46,10 +46,15 @@ module HomebrewTap
          .gsub("{filename}", filename.to_s)
   end
 
+  def asset_filename(asset, version:, tag:)
+    template = asset.fetch("filenames_by_version", {}).fetch(version, asset.fetch("filename"))
+    expand_template(template, version: version, tag: tag)
+  end
+
   def expected_asset_filenames(package, version, tag: nil)
     tag ||= tag_for(package, version)
     package.fetch("assets").map do |_asset_key, asset_config|
-      expand_template(asset_config.fetch("filename"), version: version, tag: tag)
+      asset_filename(asset_config, version: version, tag: tag)
     end
   end
 
@@ -308,6 +313,8 @@ module HomebrewTap
     end
 
     def block_range(block_name)
+      return (0...@lines.length) if block_name == "cask"
+
       start = nil
       indent = nil
       @lines.each_with_index do |line, index|

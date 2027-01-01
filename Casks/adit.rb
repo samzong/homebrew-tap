@@ -1,11 +1,9 @@
 cask "adit" do
   version "0.2.1"
 
-  on_arm do
-    sha256 "c1bdc77734683559989d610f708240ae5172e9696cebabb346cfc33c045f0a27"
+  sha256 "c1bdc77734683559989d610f708240ae5172e9696cebabb346cfc33c045f0a27"
 
-    url "https://github.com/samzong/adit/releases/download/v#{version}/Adit-#{version}-arm64.dmg"
-  end
+  url "https://github.com/samzong/adit/releases/download/v#{version}/Adit-#{version}-arm64.dmg"
 
   name "Adit"
   desc "Local macOS shell for resumable LLM web conversation entrances"
@@ -17,12 +15,13 @@ cask "adit" do
   end
 
   auto_updates true
+  depends_on arch: :arm64
   depends_on macos: :ventura
 
   app "Adit.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/Adit.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Adit.app"]
   end
 
   zap trash: [

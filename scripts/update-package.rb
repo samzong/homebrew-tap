@@ -68,7 +68,7 @@ begin
   computed_assets = []
 
   package.fetch("assets").each do |asset_key, asset_config|
-    filename = HomebrewTap.expand_template(asset_config.fetch("filename"), version: version, tag: tag)
+    filename = HomebrewTap.asset_filename(asset_config, version: version, tag: tag)
     release_asset = assets_by_name[filename]
     unless release_asset
       available = assets_by_name.keys.sort.join(", ")

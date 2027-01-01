@@ -5,10 +5,11 @@ class Rx < Formula
   license "MIT"
 
   on_macos do
-    if Hardware::CPU.arm?
+    on_arm do
       url "https://github.com/samzong/rx/releases/download/v#{version}/rx-macos-aarch64.tar.gz"
       sha256 "b3fd4886343a8b463c81f2e85aa5daebf282ed40a7363d975d1796d24c14c69e"
-    else
+    end
+    on_intel do
       url "https://github.com/samzong/rx/releases/download/v#{version}/rx-macos-x86_64.tar.gz"
       sha256 "7d49c7e722f71a5762573d419502ed60a2c2e4bb23be91c9e5e241db47b395ee"
     end
